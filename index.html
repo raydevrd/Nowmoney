@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n="app.title">Nowmoney — Finanzas Personales</title>
+  <meta name="description"
+    content="App de finanzas personales para el mercado dominicano. Controla tus gastos, ingresos y metas de ahorro." />
+  <meta name="theme-color" content="#F8F9FA" />
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <!-- iOS PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nowmoney" />
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Montserrat:wght@200;300;400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/ui-updates.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- i18n Support -->
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+</head>
+
+<body>
+
+  <!-- ───── LOGIN SCREEN ───── -->
+  <div id="screen-login" class="screen active">
+    <div class="login-bg">
+      <div class="login-blob blob1"></div>
+      <div class="login-blob blob2"></div>
+    </div>
+    <div class="login-content">
+      <div class="login-logo">
+        <h1 class="logo-title brand-sofia">Sofía</h1>
+        <p class="logo-sub" data-i18n="login.subtitle">Tu dinero, bajo control.</p>
+      </div>
+      <div class="login-card glass-card">
+        <h2 data-i18n="login.title">Iniciar Sesión</h2>
+        <p class="login-desc" data-i18n="login.desc">Control total de tu dinero.</p>
+
+        <!-- Email & Password Form -->
+        <br>
+        <form class="auth-form" id="email-auth-form">
+          <input type="email" id="auth-email" class="auth-input" placeholder="Correo electrónico"
+            data-i18n="login.emailHeader" required />
+          <input type="password" id="auth-password" class="auth-input" placeholder="Contraseña"
+            data-i18n="login.passwordHeader" required />
+
+          <div class="auth-extra-row">
+            <label class="remember-me">
+              <input type="checkbox" id="auth-remember" />
+              <span data-i18n="login.rememberMe">Recordarme</span>
+            </label>
+            <a href="#" class="forgot-pass" data-i18n="login.forgotPass">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div class="auth-btn-row">
+            <button type="submit" class="btn-auth-primary" id="btn-email-login">
+              <span class="btn-text" data-i18n="login.enter">Entrar</span>
+              <div class="loader-icon hidden"></div>
+            </button>
+            <button type="button" class="btn-auth-secondary" id="btn-email-register"
+              data-i18n="login.createAccount">Crear cuenta</button>
+          </div>
+        </form>
+
+        <div class="login-divider"><span data-i18n="login.orContinueWith">O continúa con</span></div>
+
+        <button id="btn-google-login" class="btn-social">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+          </svg>
+          <span data-i18n="login.google">Continuar con Google</span>
+        </button>
+        <button id="btn-demo-login" class="btn-demo" data-i18n="login.demo">⚡ Probar en modo demo</button>
+      </div>
+      <p class="login-terms">
+        <span data-i18n="login.terms">Al continuar aceptas nuestros</span>
+        <a href="#" data-i18n="login.termsLink">Términos</a>
+        <span data-i18n="login.and">y</span>
+        <a href="#" data-i18n="login.privacyLink">Privacidad</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ───── MAIN APP (after login) ───── -->
+  <div id="app" class="hidden">
+
+    <!-- ── DESKTOP SIDEBAR ── -->
+    <aside class="desktop-sidebar" id="desktop-sidebar">
+      <div class="sidebar-logo">
+        <div class="glyph-icon-circle active" style="margin-right: 12px; width: 36px; height: 36px;">
+          <i data-lucide="wallet"></i>
+        </div>
+        <span class="sidebar-logo-text">Nowmoney</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <p class="sidebar-user-name" id="sidebar-user-name">Usuario</p>
+          <p class="sidebar-user-email" id="sidebar-user-email">—</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item" data-screen="statistics">
+          <span class="nav-icon">
+            <div class="glyph-icon-circle"><i data-lucide="pie-chart"></i></div>
+          </span>
+          <span class="nav-label" data-i18n="nav.stats">Estadísticas</span>
+        </button>
+        <button class="nav-item" data-screen="accounts">
+          <span class="nav-icon">
+            <div class="glyph-icon-circle"><i data-lucide="landmark"></i></div>
+          </span>
+          <span class="nav-label" data-i18n="nav.accounts">Cuentas</span>
+        </button>
+        <button class="nav-item" data-screen="transactions">
+          <span class="nav-icon">
+            <div class="glyph-icon-circle"><i data-lucide="list-ordered"></i></div>
+          </span>
+          <span class="nav-label" data-i18n="nav.transactions">Transacciones</span>
+        </button>
+        <button class="nav-item active" data-screen="dashboard">
+          <span class="nav-icon">
+            <div class="glyph-icon-circle"><i data-lucide="home"></i></div>
+          </span>
+          <span class="nav-label" data-i18n="nav.home">Inicio</span>
+        </button>
+        <button class="nav-item" data-screen="profile">
+          <span class="nav-icon">
+            <div class="glyph-icon-circle"><i data-lucide="settings"></i></div>
+          </span>
+          <span class="nav-label" data-i18n="nav.settings">Configuración</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-new-txn" id="sidebar-btn-new-txn" data-i18n="nav.newTransaction">＋ Nueva
+          Transacción</button>
+        <button class="sidebar-signout" id="sidebar-btn-signout" data-i18n="nav.logout">↪ Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- ── DESKTOP CONTENT WRAPPER ── -->
+    <div class="desktop-content" id="desktop-content">
+
+      <!-- ── DASHBOARD SCREEN ── -->
+      <div id="screen-dashboard" class="screen app-screen active">
+        <!-- Desktop topbar -->
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <h2 class="topbar-title" data-i18n="nav.home">Inicio</h2>
+            <p class="topbar-sub" id="topbar-greeting" data-i18n="dash.goodMorning">¡Buenos días!</p>
+          </div>
+          <div class="topbar-right">
+            <button class="topbar-avatar-btn" id="topbar-avatar-btn">
+              <div class="topbar-avatar" id="topbar-avatar">U</div>
+            </button>
+          </div>
+        </div>
+        <!-- Desktop KPI stat row -->
+        <div class="desktop-stat-row" id="desktop-stat-row">
+          <div class="dstat-card">
+            <p class="dstat-label" data-i18n="dash.totalBalance">Disponible Total</p>
+            <h3 class="dstat-value" id="dstat-balance">RD$0.00</h3>
+            <p class="dstat-sub" data-i18n="dash.inAllAccounts">en todas las cuentas</p>
+          </div>
+          <div class="dstat-card income">
+            <p class="dstat-label" data-i18n="dash.monthlyIncome">Ingresos del Mes</p>
+            <h3 class="dstat-value" id="dstat-income">RD$0.00</h3>
+            <p class="dstat-sub" data-i18n="dash.thisPeriod">este período</p>
+          </div>
+          <div class="dstat-card expense">
+            <p class="dstat-label" data-i18n="dash.monthlyExpense">Gastos del Mes</p>
+            <h3 class="dstat-value" id="dstat-expense">RD$0.00</h3>
+            <p class="dstat-sub" data-i18n="dash.thisPeriod">este período</p>
+          </div>
+          <div class="dstat-card saving">
+            <p class="dstat-label" data-i18n="dash.savingsRate">Tasa de Ahorro</p>
+            <h3 class="dstat-value" id="dstat-saving">0%</h3>
+            <p class="dstat-sub" data-i18n="dash.ofIncomeSaved">del ingreso guardado</p>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <!-- Header -->
+          <div class="dashboard-header">
+            <div class="header-left">
+              <p class="greeting" id="greeting-text">¡Buenos días! 👋</p>
+              <h2 class="user-name" id="user-display-name">Usuario</h2>
+            </div>
+            <div class="header-right">
+              <button class="avatar-btn" id="avatar-btn" aria-label="Perfil">
+                <div class="avatar" id="user-avatar">U</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Account chips (horizontal scroll) -->
+          <div class="accounts-chips-wrap">
+            <div class="accounts-chips" id="accounts-chips">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Hero Balance Card -->
+          <div class="hero-card glass-card">
+            <div class="hero-top">
+              <div>
+                <p class="hero-label">Disponible Total</p>
+                <h2 class="hero-balance" id="total-balance">RD$0.00</h2>
+              </div>
+            </div>
+            <div class="hero-bottom">
+              <div class="variable-income-hint hidden" id="variable-income-hint">
+                <span class="vi-icon">📊</span>
+                <span class="vi-text" id="vi-text"></span>
+              </div>
+            </div>
+          </div>
+
+
+
+          <!-- Alerts Dashboard (Summary) -->
+          <div id="alerts-dashboard" class="glass-card hidden" style="margin-bottom: 24px; padding: 16px;">
+            <div id="alerts-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+
+
+
+          <!-- Budget Bars -->
+          <div class="glass-card budget-section-card">
+            <div class="section-header">
+              <h3 class="section-title" data-i18n="dash.budgetTitle">Presupuesto Mensual</h3>
+              <button class="section-link" id="link-budgets" data-i18n="dash.config">Configurar</button>
+            </div>
+            <div id="budget-bars">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Mis Metas (Circular Grid) -->
+          <div id="goals-section" class="glass-card budget-section-card" style="margin-top: 24px;">
+            <div class="section-header">
+              <h3 class="section-title" data-i18n="dash.myGoals">Mis Metas</h3>
+              <button class="section-link" id="link-goals" data-i18n="dash.viewAll">Ver todas</button>
+            </div>
+            <div id="goals-grid" class="budget-grid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="dash.recentActivity">Actividad Reciente</h3>
+            <button class="section-link" id="link-transactions" data-i18n="dash.viewAll">Ver todo</button>
+          </div>
+          <div class="transaction-list" id="recent-transactions">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TRANSACTIONS SCREEN ── -->
+      <div id="screen-transactions" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <h2 class="topbar-title" data-i18n="txns.title">Transacciones</h2>
+          </div>
+          <div class="topbar-right"><button class="topbar-icon-btn" id="topbar-add-txn"
+              title="Nueva transacción">＋</button></div>
+        </div>
+        <div class="screen-scroll">
+          <div class="history-header-layout">
+            <h2 class="page-title" data-i18n="txns.title">Transacciones</h2>
+            <div class="history-filter-row">
+              <div class="filter-pills" id="txn-filter-pills">
+                <button class="pill active" data-filter="all" data-i18n="all">Todos</button>
+                <button class="pill" data-filter="expense" data-i18n="txns.expenses">Gastos</button>
+                <button class="pill" data-filter="income" data-i18n="txns.incomes">Ingresos</button>
+              </div>
+            </div>
+          </div>
+          <div class="search-bar-wrap">
+            <input type="text" class="search-bar" id="txn-search" placeholder="🔍 Buscar transacciones..."
+              data-i18n="txns.search" />
+          </div>
+          <div class="transaction-list" id="all-transactions">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNTS SCREEN ── -->
+      <div id="screen-accounts" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <h2 class="topbar-title" data-i18n="accs.title">Mis Cuentas</h2>
+          </div>
+          <div class="topbar-right"><button class="topbar-icon-btn" id="topbar-add-account"
+              title="Nueva cuenta">＋</button></div>
+        </div>
+        <div class="screen-scroll">
+          <div class="page-header">
+            <h2 class="page-title" data-i18n="accs.title">Mis Cuentas</h2>
+          </div>
+          <!-- Net Worth Hero -->
+          <div class="net-worth-card glass-card">
+            <p class="nw-label" data-i18n="accs.netWorth">Patrimonio Neto</p>
+            <h2 class="nw-amount" id="net-worth-amount">RD$0.00</h2>
+            <div class="nw-row">
+              <div class="nw-item">
+                <span class="nw-dot green"></span>
+                <span class="nw-sub"><span data-i18n="accs.assets">Activos</span> <strong
+                    id="total-assets">RD$0</strong></span>
+              </div>
+              <div class="nw-item">
+                <span class="nw-dot red"></span>
+                <span class="nw-sub"><span data-i18n="accs.debts">Deudas</span> <strong
+                    id="total-debts">RD$0</strong></span>
+              </div>
+            </div>
+
+            <!-- Capital Distribution (New Donut Chart) -->
+            <div class="glass-card budget-section-card"
+              style="margin: 24px 0; display: flex; flex-direction: column; align-items: center;">
+              <div class="section-header" style="width: 100%;">
+                <h3 class="section-title" data-i18n="accs.capitalDist">Distribución de Capital</h3>
+              </div>
+              <div id="dashboard-donut-wrap"
+                style="position: relative; width: 100%; max-width: 220px; height: 220px; margin: 10px 0;">
+                <canvas id="dashboard-donut-chart"></canvas>
+                <div id="donut-center-logo" class="donut-logo-container">
+                  <span id="donut-center-icon">💰</span>
+                </div>
+              </div>
+              <div id="dashboard-donut-legend" class="donut-legend-row" style="padding-bottom: 8px;"></div>
+            </div>
+            <div class="accounts-list" id="accounts-list">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Payables/Receivables -->
+            <div class="section-header">
+              <h3 class="section-title" data-i18n="accs.payablesTitle">Cuentas por Cobrar / Pagar</h3>
+              <button class="section-link" id="btn-add-payable" data-i18n="accs.new">Nueva</button>
+            </div>
+            <div class="payables-list" id="payables-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STATISTICS SCREEN (Combined Analytics & Goals) ── -->
+      <div id="screen-statistics" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <h2 class="topbar-title" data-i18n="stats.title">Estadísticas</h2>
+          </div>
+          <div class="topbar-right">
+            <button class="topbar-icon-btn" id="topbar-add-goal" title="Nueva meta">＋</button>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <div class="page-header" style="flex-wrap: wrap; gap: 10px;">
+            <h2 class="page-title" data-i18n="stats.titleGoals">Estadísticas & Metas</h2>
+            <div class="month-nav" style="margin-left: auto;">
+              <button class="month-arrow" id="month-prev">‹</button>
+              <span class="month-label" id="month-label">Feb 2026</span>
+              <button class="month-arrow" id="month-next">›</button>
+            </div>
+            <button class="icon-btn" id="btn-add-goal" aria-label="Nueva meta">＋</button>
+          </div>
+
+          <!-- Summary pills -->
+          <div class="summary-pills" id="analytics-pills">
+            <div class="summary-pill income-pill">
+              <span class="pill-icon">↑</span>
+              <div>
+                <p class="pill-label" data-i18n="stats.incomes">Ingresos</p>
+                <p class="pill-val" id="analytics-income">RD$0</p>
+              </div>
+            </div>
+            <div class="summary-pill expense-pill">
+              <span class="pill-icon">↓</span>
+              <div>
+                <p class="pill-label" data-i18n="stats.expenses">Gastos</p>
+                <p class="pill-val" id="analytics-expense">RD$0</p>
+              </div>
+            </div>
+            <div class="summary-pill saving-pill">
+              <span class="pill-icon">💚</span>
+              <div>
+                <p class="pill-label" data-i18n="stats.savings">Ahorro</p>
+                <p class="pill-val" id="analytics-saving">RD$0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Line Chart -->
+          <div class="chart-card glass-card">
+            <h4 class="chart-title" data-i18n="stats.incomeVsExpense">Ingresos vs Gastos</h4>
+            <canvas id="line-chart" height="180"></canvas>
+          </div>
+
+          <!-- Donut Chart -->
+          <div class="chart-card glass-card">
+            <h4 class="chart-title" data-i18n="stats.byCategory">Por Categoría</h4>
+            <div class="donut-chart-wrap">
+              <canvas id="donut-chart" height="200"></canvas>
+            </div>
+            <div class="chart-legend" id="chart-legend"></div>
+          </div>
+
+          <!-- Entity Donut Chart -->
+          <div class="chart-card glass-card">
+            <h4 class="chart-title" data-i18n="stats.byEntity">🏦 Gasto por Entidad</h4>
+            <p style="font-size:12px;color:var(--text-3);margin-bottom:8px;" data-i18n="stats.byEntityDesc">Distribución
+              de gastos según el banco/vía</p>
+            <div class="donut-chart-wrap">
+              <canvas id="entity-donut-chart" height="200"></canvas>
+            </div>
+            <div class="chart-legend" id="entity-chart-legend"></div>
+          </div>
+
+          <!-- Quick Metrics -->
+          <div class="summary-pills" style="margin-top:0; margin-bottom:16px;">
+            <div class="summary-pill" style="background: rgba(108,99,255,0.08);">
+              <span class="pill-icon">📆</span>
+              <div>
+                <p class="pill-label" data-i18n="stats.dailyAvg">Gasto Diario Prom.</p>
+                <p class="pill-val" id="avg-daily-expense">RD$0</p>
+              </div>
+            </div>
+            <div class="summary-pill" style="background: rgba(0,212,139,0.08);">
+              <span class="pill-icon">🌿</span>
+              <div>
+                <p class="pill-label" data-i18n="stats.daysWithoutExpense">Días Sin Gastos</p>
+                <p class="pill-val" id="days-no-expense">0 días</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Spending Pattern -->
+          <div class="chart-card glass-card">
+            <h4 class="chart-title" data-i18n="stats.weeklyPattern">📅 Patrón de Gasto Semanal</h4>
+            <p style="font-size:12px;color:var(--text-3);margin-bottom:8px;" data-i18n="stats.weeklyPatternDesc">¿En qué
+              días gastas más?</p>
+            <canvas id="weekly-bar-chart" height="160"></canvas>
+          </div>
+
+          <!-- Savings Trend -->
+          <div class="chart-card glass-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <h4 class="chart-title" style="margin-bottom:0;" data-i18n="stats.savingsTrend">💚 Tendencia de Ahorro
+              </h4>
+              <select id="savings-period-select"
+                style="border:1px solid var(--border);border-radius:12px;padding:4px 10px;font-size:12px;background:var(--surface2);color:var(--text-1);">
+                <option value="3" data-i18n="stats.months3">3 meses</option>
+                <option value="6" selected data-i18n="stats.months6">6 meses</option>
+                <option value="12" data-i18n="stats.months12">12 meses</option>
+              </select>
+            </div>
+            <canvas id="savings-trend-chart" height="160"></canvas>
+          </div>
+
+          <!-- Vicios / Pattern badges -->
+          <div class="chart-card glass-card">
+            <h4 class="chart-title" data-i18n="stats.vices">🔥 Tus Mayores "Vicios"</h4>
+            <p style="font-size:12px;color:var(--text-3);margin-bottom:12px;" data-i18n="stats.vicesDesc">Categorías
+              donde gastas más frecuentemente</p>
+            <div id="vicios-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <!-- Goals Section -->
+          <div class="section-header" style="margin-top: 24px;">
+            <h3 class="section-title" data-i18n="stats.myGoals">Mis Metas</h3>
+          </div>
+          <div class="goals-list" id="goals-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="stats.challenges">🏆 Retos Activos</h3>
+          </div>
+          <div class="challenges-list" id="challenges-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="stats.achievements">🎖️ Mis Logros</h3>
+          </div>
+          <div class="badges-grid" id="badges-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Top expenses -->
+          <div class="section-header" style="margin-top: 24px;">
+            <h3 class="section-title" data-i18n="stats.topExpenses">Top Gastos del Período</h3>
+          </div>
+          <div class="transaction-list" id="top-expenses"></div>
+
+          <!-- Export -->
+          <div class="export-row" style="margin-top: 24px;">
+            <button class="export-btn" id="btn-export-pdf" data-i18n="stats.exportPDF">📄 Exportar PDF</button>
+            <button class="export-btn" id="btn-export-excel" data-i18n="stats.exportExcel">📊 Exportar Excel</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── GOAL DETAIL SCREEN ── -->
+      <div id="screen-goal-detail" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <button class="topbar-icon-btn back-btn" id="topbar-goal-detail-back" title="Volver">‹</button>
+            <h2 class="topbar-title" id="d-goal-detail-title" data-i18n="stats.goal">Meta</h2>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <div class="page-header" style="justify-content: flex-start; gap: 12px; margin-bottom: 24px;">
+            <button class="icon-btn back-btn" id="goal-detail-back" aria-label="Volver"
+              style="width: 36px; height: 36px; font-size: 20px;">‹</button>
+            <h2 class="page-title" id="goal-detail-title" style="font-size: 22px;" data-i18n="stats.goal">Meta</h2>
+          </div>
+
+          <div class="goal-card glass-card" id="goal-detail-hero" style="pointer-events: none; margin-bottom: 24px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="stats.contributionHistory">Historial de Aportes</h3>
+          </div>
+          <div class="transaction-list" id="goal-detail-transactions">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Goal specific FAB -->
+          <div class="fab-container inline-fabs" id="goal-detail-fabs"
+            style="position: sticky; bottom: 16px; display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; z-index: 10;">
+            <button class="fab-btn btn-success" id="btn-goal-detail-add" aria-label="Aportar a Meta"
+              style="font-size: 16px; padding: 0 20px; border-radius: 40px; height: 50px; display: flex; align-items: center; gap: 8px;">
+              <div class="glyph-icon-circle active"
+                style="width: 24px; height: 24px; background: var(--surface2) !important; color: var(--accent) !important; border: 1px solid var(--border) !important;">
+                <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+              </div>
+              <span data-i18n="stats.addSavings">Agregar ahorro</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAYABLE DETAIL SCREEN ── -->
+      <div id="screen-payable-detail" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <button class="topbar-icon-btn back-btn" id="topbar-payable-detail-back" title="Volver">‹</button>
+            <h2 class="topbar-title" id="d-payable-detail-title" data-i18n="accs.details">Detalle</h2>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <div class="page-header" style="justify-content: flex-start; gap: 12px; margin-bottom: 24px;">
+            <button class="icon-btn back-btn" id="payable-detail-back" aria-label="Volver"
+              style="width: 36px; height: 36px; font-size: 20px;">‹</button>
+            <h2 class="page-title" id="payable-detail-title" style="font-size: 22px;" data-i18n="accs.details">Detalle
+            </h2>
+          </div>
+
+          <div class="goal-card glass-card" id="payable-detail-hero" style="pointer-events: none; margin-bottom: 24px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="accs.paymentHistory">Historial de Pagos</h3>
+          </div>
+          <div class="transaction-list" id="payable-detail-transactions">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Payable specific FAB -->
+          <div class="fab-container inline-fabs" id="payable-detail-fabs"
+            style="position: sticky; bottom: 16px; display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; z-index: 10;">
+            <button class="fab-btn fab-income" id="btn-payable-detail-add" aria-label="Abonar">
+              <span class="fab-icon">
+                <div class="glyph-icon-circle"><i data-lucide="plus"></i></div>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE SCREEN ── -->
+      <div id="screen-profile" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <h2 class="topbar-title">Perfil &amp; Configuración</h2>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <div class="profile-hero glass-card">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">U</div>
+            <h2 class="profile-name" id="profile-name-display">Usuario</h2>
+            <p class="profile-email" id="profile-email-display">—</p>
+            <div class="profile-stats">
+              <div class="pstat"><strong id="pstat-txns">0</strong><span data-i18n="profile.txns">Transacciones</span>
+              </div>
+              <div class="pstat"><strong id="pstat-streak">0</strong><span data-i18n="profile.streak">Días
+                  seguidos</span></div>
+              <div class="pstat"><strong id="pstat-goals">0</strong><span data-i18n="profile.activeGoals">Metas
+                  activas</span></div>
+            </div>
+          </div>
+          <!-- Language Selection -->
+          <div class="settings-card glass-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label" data-i18n="settings.language">🌐 Idioma</p>
+                <p class="settings-desc" data-i18n="settings.languageDesc">Selecciona el idioma de la aplicación</p>
+              </div>
+              <select class="settings-select" id="language-select">
+                <option value="es" data-i18n="settings.es">Español</option>
+                <option value="en" data-i18n="settings.en">English</option>
+              </select>
+            </div>
+          </div>
+          <!-- Variable Income Mode -->
+          <div class="settings-card glass-card" id="variable-income-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label">📊 Modo Ingreso Variable</p>
+                <p class="settings-desc">Calcula tu gasto semanal basado en el promedio de los últimos 3 meses</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-variable-income" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="vi-details hidden" id="vi-details">
+              <div class="vi-stat"><span>Promedio mensual:</span><strong id="vi-avg">RD$0</strong></div>
+              <div class="vi-stat"><span>Presupuesto semanal sugerido:</span><strong id="vi-weekly">RD$0</strong>
+              </div>
+              <div class="vi-stat"><span>Tendencia este mes:</span><strong id="vi-trend">—</strong></div>
+            </div>
+          </div>
+          <!-- Currency -->
+          <div class="settings-card glass-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label">💱 Moneda Principal</p>
+                <p class="settings-desc">Selecciona tu moneda de referencia</p>
+              </div>
+              <select class="settings-select" id="currency-select">
+                <option value="DOP">RD$ - Peso Dom.</option>
+                <option value="USD">$ - Dólar USD</option>
+                <option value="EUR">€ - Euro</option>
+                <option value="GBP">£ - Libra</option>
+                <option value="CHF">CHF - Franco Suizo</option>
+                <option value="JPY">¥ - Yen Japonés</option>
+                <option value="CAD">C$ - Dólar Canadiense</option>
+                <option value="BRL">R$ - Real Brasileño</option>
+                <option value="MXN">MX$ - Peso Mexicano</option>
+                <option value="COP">COP$ - Peso Colombiano</option>
+                <option value="ARS">AR$ - Peso Argentino</option>
+              </select>
+            </div>
+            <div class="settings-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+              <div>
+                <p class="settings-label">📊 Estilo de Presupuesto</p>
+                <p class="settings-desc">Escoger visualización en el inicio</p>
+              </div>
+              <select class="settings-select" id="budget-view-select">
+                <option value="list">Vista de Lista</option>
+                <option value="icons">Vista de Iconos</option>
+              </select>
+            </div>
+          </div>
+          <!-- Notifications -->
+          <div class="settings-card glass-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label">🔔 Recordatorio Diario</p>
+                <p class="settings-desc">Recibe un recordatorio para registrar tus movimientos</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-notif" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div id="notif-advanced-settings" class="hidden"
+              style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+              <div class="settings-row" style="margin-bottom: 12px;">
+                <span class="settings-desc" style="flex: 1;">Hora del recordatorio</span>
+                <input type="time" id="notif-time" class="field-input" style="width: auto; padding: 8px;"
+                  value="20:00" />
+              </div>
+              <div class="settings-row">
+                <span class="settings-desc" style="flex: 1;">Frecuencia</span>
+                <select id="notif-frequency" class="settings-select" style="width: auto; padding: 8px;">
+                  <option value="daily">Todos los días</option>
+                  <option value="weekdays">Lunes a Viernes</option>
+                  <option value="weekends">Solo fines de semana</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <!-- Exchange Rate Settings -->
+          <div class="settings-card glass-card">
+            <p class="settings-label">💱 Tasas de Cambio</p>
+            <div class="settings-row" style="margin-bottom:10px">
+              <span class="settings-desc">Modo</span>
+              <div class="type-pill-row" style="gap:6px">
+                <button class="cur-pill active" id="rate-mode-manual">Manual</button>
+                <button class="cur-pill" id="rate-mode-auto">Automático</button>
+              </div>
+            </div>
+            <!-- Manual rate inputs -->
+            <div id="rates-manual">
+              <div class="settings-row">
+                <span class="settings-desc">1 USD = RD$</span>
+                <input type="number" class="rate-input" id="rate-usd" placeholder="60" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 EUR = RD$</span>
+                <input type="number" class="rate-input" id="rate-eur" placeholder="65" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 GBP = RD$</span>
+                <input type="number" class="rate-input" id="rate-gbp" placeholder="76" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 CHF = RD$</span>
+                <input type="number" class="rate-input" id="rate-chf" placeholder="67" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 JPY = RD$</span>
+                <input type="number" class="rate-input" id="rate-jpy" placeholder="0.41" step="0.01" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 CAD = RD$</span>
+                <input type="number" class="rate-input" id="rate-cad" placeholder="44" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 BRL = RD$</span>
+                <input type="number" class="rate-input" id="rate-brl" placeholder="12" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 MXN = RD$</span>
+                <input type="number" class="rate-input" id="rate-mxn" placeholder="3.5" step="0.01" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 COP = RD$</span>
+                <input type="number" class="rate-input" id="rate-cop" placeholder="0.015" step="0.001" />
+              </div>
+              <div class="settings-row" style="margin-top:8px">
+                <span class="settings-desc">1 ARS = RD$</span>
+                <input type="number" class="rate-input" id="rate-ars" placeholder="0.07" step="0.01" />
+              </div>
+            </div>
+            <!-- Auto rate display -->
+            <div id="rates-auto" class="hidden">
+              <p class="settings-desc" id="rates-auto-label" data-i18n="settings.ratesAutoLabel">Presiona para obtener
+                tasas actuales</p>
+              <button class="btn-rate-fetch" id="btn-fetch-rates" data-i18n="settings.fetchRates">🔄 Actualizar
+                tasas</button>
+            </div>
+            <button class="btn-save" id="btn-save-rates" style="margin-top:12px;" data-i18n="settings.saveRates">Guardar
+              Tasas</button>
+          </div>
+
+          <!-- Convert to main currency toggle -->
+          <div class="settings-card glass-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label" data-i18n="settings.convertMain">🔄 Convertir a moneda principal</p>
+                <p class="settings-desc" data-i18n="settings.convertMainDesc">Muestra el equivalente en pesos para
+                  cuentas en USD/EUR</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-convert-main" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- View Mode -->
+          <div class="settings-card glass-card">
+            <div>
+              <p class="settings-label" data-i18n="settings.viewModeTitle">🖥️ Modo de Vista</p>
+              <p class="settings-desc" data-i18n="settings.viewModeDesc">Elige cómo se muestra la interfaz. "Auto"
+                detecta tu dispositivo.</p>
+            </div>
+            <div class="type-pill-row" id="view-mode-pills" style="margin-top:12px">
+              <button class="cur-pill active" data-mode="auto" data-i18n="settings.auto">Auto</button>
+              <button class="cur-pill" data-mode="desktop" data-i18n="settings.desktop">🖥️ Escritorio</button>
+              <button class="cur-pill" data-mode="mobile" data-i18n="settings.mobile">📱 Móvil</button>
+            </div>
+          </div>
+
+          <!-- Dark Mode -->
+          <div class="settings-card glass-card">
+            <div class="settings-row">
+              <div>
+                <p class="settings-label" data-i18n="settings.darkMode">🌙 Modo Oscuro</p>
+                <p class="settings-desc" data-i18n="settings.darkModeDesc">Cambia la interfaz a colores oscuros</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-dark-mode" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Sign out -->
+          <button class="btn-signout" id="btn-signout" data-i18n="nav.logout">Cerrar Sesión</button>
+          <p class="app-version">Nowmoney v1.0.0 · Hecho con ❤️ en RD</p>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNT DETAIL SCREEN ── -->
+      <div id="screen-account-detail" class="screen app-screen">
+        <div class="desktop-topbar">
+          <div class="topbar-left">
+            <button class="topbar-icon-btn back-btn" id="topbar-acc-detail-back" title="Volver">‹</button>
+            <h2 class="topbar-title" id="d-acc-detail-title" data-i18n="accs.details">Cuenta</h2>
+          </div>
+          <div class="topbar-right">
+            <button class="topbar-icon-btn" id="topbar-acc-detail-edit" title="Editar Cuenta"><i
+                data-lucide="edit-2"></i></button>
+          </div>
+        </div>
+        <div class="screen-scroll">
+          <div class="page-header" style="justify-content: space-between; gap: 12px; margin-bottom: 24px;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button class="icon-btn back-btn" id="acc-detail-back" aria-label="Volver"
+                style="width: 36px; height: 36px; font-size: 20px;">‹</button>
+              <h2 class="page-title" id="acc-detail-title" style="font-size: 22px;" data-i18n="accs.details">Cuenta</h2>
+            </div>
+            <button class="icon-btn" id="btn-acc-detail-edit" aria-label="Editar"
+              style="width: 36px; height: 36px; font-size: 16px; background: var(--surface2); color: var(--text-1);"><i
+                data-lucide="edit-2" style="width:16px; height:16px;"></i></button>
+          </div>
+          <div class="account-card" id="acc-detail-hero"
+            style="margin-bottom: 24px; padding: 24px; pointer-events: none;">
+            <p class="acc-type" id="acc-detail-type" style="margin-bottom: 8px;">Efectivo</p>
+            <h2 class="acc-bal" id="acc-detail-bal"
+              style="font-size: 32px; font-weight: 800; color: var(--text-1); margin-bottom: 4px;">RD$0.00</h2>
+            <p class="acc-converted hidden" id="acc-detail-converted" style="color: var(--text-3); font-size: 14px;">≈
+              $0.00</p>
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title" data-i18n="accs.txnHistory">Historial de Transacciones</h3>
+          </div>
+          <div class="transaction-list" id="account-detail-transactions">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Account Specific FABs -->
+          <div class="fab-container inline-fabs" id="account-detail-fabs"
+            style="position: sticky; bottom: 16px; display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; z-index: 10;">
+            <button class="fab-btn fab-expense" id="btn-acc-detail-expense" aria-label="Gasto">
+              <span class="fab-icon">
+                <div class="glyph-icon-circle"><i data-lucide="minus"></i></div>
+              </span>
+            </button>
+            <button class="fab-btn fab-transfer" id="btn-acc-detail-transfer" aria-label="Transferencia"
+              style="background: var(--purple); color: white;">
+              <span class="fab-icon">
+                <div class="glyph-icon-circle"><i data-lucide="repeat"></i></div>
+              </span>
+            </button>
+            <button class="fab-btn fab-income" id="btn-acc-detail-income" aria-label="Ingreso">
+              <span class="fab-icon">
+                <div class="glyph-icon-circle"><i data-lucide="plus"></i></div>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAYABLE PAYMENT MODAL ── -->
+      <div id="modal-payable-payment" class="modal-overlay hidden">
+        <div class="modal-sheet">
+          <div class="modal-header">
+            <h3 class="modal-title" id="payable-payment-title" data-i18n="payables.addPayment">Registrar Abono</h3>
+            <button class="modal-close" id="payable-payment-modal-close">✕</button>
+          </div>
+          <div class="form-group">
+            <label data-i18n="payables.amount">Monto</label>
+            <input type="number" id="payable-payment-amount" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label id="payable-payment-account-label" data-i18n="payables.relatedAccount">Cuenta relacionada</label>
+            <select id="payable-payment-account"></select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="payables.paymentDate">Fecha</label>
+            <input type="date" id="payable-payment-date" />
+          </div>
+          <button class="btn-save" id="btn-save-payable-payment" data-i18n="general.save">Guardar</button>
+        </div>
+      </div>
+
+    </div><!-- /.desktop-content -->
+
+    <!-- ───── BOTTOM NAV ───── -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-item" data-screen="statistics" aria-label="Estadísticas">
+        <span class="nav-icon">
+          <div class="glyph-icon-circle"><i data-lucide="pie-chart"></i></div>
+        </span>
+        <span class="nav-label" data-i18n="nav.stats">Estadísticas</span>
+      </button>
+      <button class="nav-item" data-screen="transactions" aria-label="Historial">
+        <span class="nav-icon">
+          <div class="glyph-icon-circle"><i data-lucide="list-ordered"></i></div>
+        </span>
+        <span class="nav-label" data-i18n="nav.transactions">Historial</span>
+      </button>
+      <button class="nav-item" data-screen="accounts" aria-label="Cuentas">
+        <span class="nav-icon">
+          <div class="glyph-icon-circle"><i data-lucide="landmark"></i></div>
+        </span>
+        <span class="nav-label" data-i18n="nav.accounts">Cuentas</span>
+      </button>
+      <button class="nav-item active" data-screen="dashboard" aria-label="Inicio">
+        <span class="nav-icon">
+          <div class="glyph-icon-circle"><i data-lucide="home"></i></div>
+        </span>
+        <span class="nav-label" data-i18n="nav.home">Inicio</span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+  <!-- ───── MODALS ───── -->
+
+  <!-- Add Transaction Modal -->
+  <div id="modal-transaction" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="txn-modal-title">Nuevo Gasto</h3>
+        <button class="modal-close" id="txn-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <!-- Amount -->
+      <div class="amount-input-wrap">
+        <button class="currency-pill" id="txn-currency-toggle">RD$</button>
+        <input type="number" id="txn-amount" class="amount-input" placeholder="0.00" inputmode="decimal" />
+      </div>
+      <p class="amount-converted" id="txn-amount-converted">≈ $0.00 USD</p>
+      <!-- Type toggle (only shows on "add" not expense/income specific) -->
+      <div class="type-toggle-row" id="type-toggle-row">
+        <button class="type-toggle active" data-type="expense" id="type-expense">Gasto</button>
+        <button class="type-toggle" data-type="income" id="type-income">Ingreso</button>
+      </div>
+      <!-- Categories -->
+      <div class="cat-grid" id="cat-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <!-- Account selector -->
+      <div class="account-chips-row" id="txn-account-chips">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="account-balance-hint" id="txn-account-balance-hint"
+        style="font-size: 13px; color: var(--text-2); text-align: center; margin-bottom: 12px; height: 16px;"></div>
+      <!-- Note & Date -->
+      <input type="text" class="note-input" id="txn-note" placeholder="Nota (opcional)..." maxlength="100" />
+      <div class="date-row">
+        <span class="date-icon">📅</span>
+        <input type="date" class="date-input" id="txn-date" />
+      </div>
+
+      <!-- Recurring Transaction Options -->
+      <div class="settings-row" style="margin-bottom: 20px; padding: 0 4px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">🔄</span>
+          <div>
+            <p style="font-size:14px; font-weight:600; color:var(--text-1); margin-bottom: 2px;"
+              data-i18n="txns.recurring">Transacción
+              Recurrente
+            </p>
+            <p style="font-size:11px; color:var(--text-3); line-height:1;" data-i18n="txns.recurringHint">Suscripciones,
+              Alquiler, etc.</p>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="txn-recurring-toggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div id="txn-recurring-options" class="hidden" style="margin-bottom: 24px;">
+        <label class="field-label" style="margin-top:0">Frecuencia del Pago</label>
+        <div class="type-pill-row" id="txn-recurring-freq">
+          <button class="type-pill active" data-freq="weekly">Semanal</button>
+          <button class="type-pill" data-freq="biweekly">Quincenal</button>
+          <button class="type-pill" data-freq="monthly">Mensual</button>
+        </div>
+
+        <div id="txn-recurring-monthly-settings" class="hidden"
+          style="margin-top: 16px; background: rgba(0,0,0,0.02); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <p style="font-size: 13px; color: var(--text-2); font-weight: 600;">Mismo día de registro</p>
+            <label class="toggle" style="transform: scale(0.85); transform-origin: right;">
+              <input type="checkbox" id="txn-recurring-same-day" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="txn-recurring-specific-day-wrap" class="hidden"
+            style="display: flex; align-items: center; justify-content: space-between;">
+            <p style="font-size: 13px; color: var(--text-2); font-weight: 600;">Día del mes</p>
+            <input type="number" id="txn-recurring-specific-day" min="1" max="31" class="field-input"
+              placeholder="Ej. 15" style="width: 80px; padding: 8px; text-align: center; font-size: 14px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Save button -->
+      <button class="btn-save" id="btn-save-transaction">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Add Account Modal -->
+  <div id="modal-account" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="account-modal-title" data-i18n="accs.newTitle">Nueva Cuenta</h3>
+        <button class="modal-close" id="account-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="accs.bankSearch">🏦 Buscar banco o entidad</label>
+        <div class="search-bank-wrap">
+          <input type="text" class="field-input" id="acc-bank-search" placeholder="Escribe el nombre del banco..."
+            data-i18n="accs.bankSearchPlaceholder" autocomplete="off" />
+          <div id="bank-search-results" class="bank-results-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="accs.name">Nombre de la cuenta</label>
+        <input type="text" class="field-input" id="acc-name" placeholder="Ej: BHD Ahorro, Efectivo..."
+          data-i18n="accs.namePlaceholder" />
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="accs.type">Tipo de cuenta</label>
+        <div class="type-pill-row flex-wrap" id="acc-type-pills" style="gap:8px; display:flex; flex-wrap:wrap;">
+          <button class="type-pill active" data-type="cash" style="flex:1; white-space:nowrap;"
+            data-i18n="accs.typeCash">💵 Efectivo</button>
+          <button class="type-pill" data-type="savings" style="flex:1; white-space:nowrap;" data-i18n="accs.typeBank">🏦
+            Ahorro</button>
+          <button class="type-pill" data-type="checking" style="flex:1; white-space:nowrap;"
+            data-i18n="accs.typeBank">🏛️ Corriente</button>
+          <button class="type-pill" data-type="credit" style="flex:1; white-space:nowrap;"
+            data-i18n="accs.typeCredit">💳 Crédito</button>
+          <button class="type-pill" data-type="loan" style="flex:1; white-space:nowrap;">📋 Préstamo</button>
+          <button class="type-pill" data-type="investment" style="flex:1; white-space:nowrap;">📈 Inversión</button>
+          <button class="type-pill" data-type="mortgage" style="flex:1; white-space:nowrap;">🏠 Hipoteca</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="accs.currency">Moneda</label>
+        <div class="type-pill-row" id="acc-currency-pills">
+          <button class="cur-pill active" data-currency="DOP">RD$ Peso Dom.</button>
+          <button class="cur-pill" data-currency="USD">$ Dólar USD</button>
+          <button class="cur-pill" data-currency="EUR">€ Euro</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="accs.initialBalance">Balance inicial</label>
+        <input type="number" class="field-input" id="acc-balance" placeholder="0.00" />
+      </div>
+
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="goals.color">Color</label>
+        <div class="color-picker-row" id="acc-color-picker" style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="color-dot active" data-color="#00D48B" style="background:#00D48B;"></button>
+          <button class="color-dot" data-color="#2196F3" style="background:#2196F3;"></button>
+          <button class="color-dot" data-color="#6C63FF" style="background:#6C63FF;"></button>
+          <button class="color-dot" data-color="#9C27B0" style="background:#9C27B0;"></button>
+          <button class="color-dot" data-color="#E91E63" style="background:#E91E63;"></button>
+          <button class="color-dot" data-color="#FF5722" style="background:#FF5722;"></button>
+          <button class="color-dot" data-color="#FF9800" style="background:#FF9800;"></button>
+          <button class="color-dot" data-color="#FFC107" style="background:#FFC107;"></button>
+          <button class="color-dot" data-color="#4CC9F0" style="background:#4CC9F0;"></button>
+          <button class="color-dot" data-color="#4CAF50" style="background:#4CAF50;"></button>
+        </div>
+      </div>
+
+      <button class="btn-save" id="btn-save-account" style="margin-top:12px;" data-i18n="general.save">Guardar
+        Cuenta</button>
+    </div>
+  </div>
+
+  <!-- Add Goal Modal -->
+  <div id="modal-goal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="goals.newTitle">Nueva Meta de Ahorro</h3>
+        <button class="modal-close" id="goal-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <label class="field-label" data-i18n="goals.name">Nombre de la meta</label>
+      <div class="preset-goals-row">
+        <button class="preset-btn" data-name="Navidad 2026" data-emoji="🎄" data-i18n="goals.christmas">🎄
+          Navidad</button>
+        <button class="preset-btn" data-name="Útiles Escolares" data-emoji="📚" data-i18n="goals.schoolSupplies">📚
+          Útiles</button>
+        <button class="preset-btn" data-name="Vacaciones" data-emoji="✈️" data-i18n="goals.trip">✈️ Vacaciones</button>
+        <button class="preset-btn" data-name="Remesa" data-emoji="💸" data-i18n="goals.remittance">💸 Remesa</button>
+        <button class="preset-btn" data-name="Emergencia" data-emoji="🆘" data-i18n="goals.emergency">🆘
+          Emergencia</button>
+        <button class="preset-btn" data-name="Tecnología" data-emoji="💻" data-i18n="goals.technology">💻
+          Tecnología</button>
+      </div>
+      <input type="text" class="field-input" id="goal-name" placeholder="Ej: Fondo de emergencia..."
+        data-i18n="goals.namePlaceholder" />
+      <label class="field-label" data-i18n="goals.targetAmount">Monto objetivo (RD$)</label>
+      <input type="number" class="field-input" id="goal-target" placeholder="10,000" />
+      <label class="field-label" data-i18n="goals.deadline">Fecha límite</label>
+      <input type="date" class="field-input" id="goal-deadline" />
+      <button class="btn-save" id="btn-save-goal" data-i18n="general.save">Crear Meta</button>
+    </div>
+  </div>
+
+  <!-- Add Payable Modal -->
+  <div id="modal-payable" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="payables.newTitle">Cobro / Pago</h3>
+        <button class="modal-close" id="payable-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div>
+        <div class="type-toggle-row">
+          <button class="type-toggle active" data-type="payable" id="payable-type-pay" data-i18n="payables.payable">Por
+            Pagar</button>
+          <button class="type-toggle" data-type="receivable" id="payable-type-rec" data-i18n="payables.receivable">Por
+            Cobrar</button>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="txns.desc">Descripción</label>
+        <input type="text" class="field-input" id="payable-desc" placeholder="Ej: Préstamo a Juan..." />
+      </div>
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="payables.person">Persona</label>
+        <input type="text" class="field-input" id="payable-person" placeholder="Nombre..." />
+      </div>
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="payables.amount">Monto (RD$)</label>
+        <input type="number" class="field-input" id="payable-amount" placeholder="0.00" />
+      </div>
+      <div>
+        <label class="field-label" style="margin-top:0;" data-i18n="payables.dueDate">Fecha vencimiento</label>
+        <input type="date" class="field-input" id="payable-due" />
+      </div>
+      <button class="btn-save" id="btn-save-payable" style="margin-top:12px;" data-i18n="general.save">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Manage Budgets Modal -->
+  <div id="modal-budgets" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="budgets.title">Configurar Presupuestos</h3>
+        <button class="modal-close" id="budgets-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="budgets-config-list" id="budgets-config-list">
+        <!-- Rendered by JS -->
+      </div>
+      <button class="btn-save" id="btn-add-budget-row" data-i18n="budgets.addCategory">+ Agregar Categoría</button>
+      <button class="btn-save" id="btn-save-budgets" style="background:var(--text-1); color:white; margin-top:12px;"
+        data-i18n="general.saveAll">Guardar Todo</button>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div id="modal-transfer" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-card">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="transfer.title">Transferencia</h3>
+        <button class="modal-close" id="transfer-modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="amount-input-wrap">
+        <button class="currency-pill">RD$</button>
+        <input type="number" id="transfer-amount" class="amount-input" placeholder="0.00" inputmode="decimal" />
+      </div>
+      <label class="field-label" style="margin-top: 16px;" data-i18n="transfer.from">Desde Cuenta</label>
+      <select class="field-input" id="transfer-from-account"
+        style="padding: 14px; background: var(--bg2); border-radius: var(--radius-sm); border: 1px solid var(--border); width: 100%;">
+        <!-- Rendered by JS -->
+      </select>
+
+      <div style="text-align: center; margin: 12px 0;">
+        <span
+          style="display: inline-block; background: var(--surface2); padding: 8px; border-radius: 50%; color: var(--accent); width: 36px; height: 36px; font-size: 16px; font-weight: bold; border: 1px solid var(--border);">↓</span>
+      </div>
+
+      <label class="field-label" data-i18n="transfer.to">Hacia Cuenta</label>
+      <select class="field-input" id="transfer-to-account"
+        style="padding: 14px; background: var(--bg2); border-radius: var(--radius-sm); border: 1px solid var(--border); width: 100%;">
+        <!-- Rendered by JS -->
+      </select>
+
+      <input type="text" class="note-input" id="transfer-note" placeholder="Nota (opcional)..." maxlength="100"
+        style="margin-top: 16px;" data-i18n="txns.conceptPlaceholder" />
+      <div class="date-row">
+        <span class="date-icon">📅</span>
+        <input type="date" class="date-input" id="transfer-date" />
+      </div>
+      <button class="btn-save" id="btn-save-transfer" style="background: var(--purple); color: white;"
+        data-i18n="transfer.execute">Confirmar
+        Transferencia</button>
+    </div>
+  </div>
+
+  <!-- Global Floating Action Buttons -->
+  <div class="fab-container" id="global-fab-container">
+    <button class="fab-btn fab-accounts" id="btn-add-account-fab" aria-label="Nueva cuenta">
+      <span class="fab-icon">
+        <div class="glyph-icon-circle"><i data-lucide="plus"></i></div>
+      </span>
+    </button>
+    <button class="fab-btn fab-expense" id="btn-add-expense-fab" aria-label="Gasto">
+      <span class="fab-icon">
+        <div class="glyph-icon-circle"><i data-lucide="minus"></i></div>
+      </span>
+    </button>
+    <button class="fab-btn fab-income" id="btn-add-income-fab" aria-label="Ingreso">
+      <span class="fab-icon">
+        <div class="glyph-icon-circle"><i data-lucide="plus"></i></div>
+      </span>
+    </button>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

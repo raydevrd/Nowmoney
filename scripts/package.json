@@ -1,0 +1,9 @@
+{
+  "name": "nowmoney-scripts",
+  "version": "1.0.0",
+  "main": "seed_banks.mjs",
+  "type": "module",
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}

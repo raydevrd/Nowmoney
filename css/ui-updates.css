@@ -1,0 +1,344 @@
+/* ── Budget Icon Grid ── */
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.budget-ring-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.budget-ring-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+}
+
+.budget-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.budget-ring-bg {
+    fill: none;
+    stroke: var(--surface2);
+    stroke-width: 4;
+}
+
+.budget-ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s ease;
+}
+
+.budget-ring-fill.warning {
+    stroke: var(--warning);
+}
+
+.budget-ring-fill.danger {
+    stroke: var(--danger);
+}
+
+.budget-ring-emoji {
+    position: absolute;
+    font-size: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.budget-ring-pct {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-2);
+}
+
+/* ── History Filter Pill Layout ── */
+.history-header-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.history-filter-row {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* ── Bank Search Dropdown ── */
+.search-bank-wrap {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.bank-results-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.bank-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.bank-result-item:hover {
+    background: var(--surface2);
+}
+
+.bank-logo-sm {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.bank-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-name-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-1);
+}
+
+.bank-country-label {
+    font-size: 11px;
+    color: var(--text-3);
+}
+
+.account-card.premium-bank {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.account-card.premium-bank:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Dashboard Donut Chart ── */
+.donut-logo-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 5;
+    overflow: hidden;
+}
+
+#donut-center-icon {
+    font-size: 28px;
+}
+
+.donut-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+}
+
+.donut-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-2);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* ── Minimalist Circular Glyph Icons ── */
+:root {
+    --glyph-size: 42px;
+    --glyph-icon-size: 20px;
+    --glyph-bg: rgba(0, 0, 0, 0.05);
+    /* Slightly darker for light mode */
+    --glyph-bg-active: rgba(0, 214, 139, 0.15);
+    --glyph-border: rgba(0, 0, 0, 0.1);
+    --glyph-accent: #00D48B;
+    --glyph-text: var(--text-1);
+}
+
+.dark :root {
+    --glyph-bg: rgba(255, 255, 255, 0.1);
+    --glyph-border: rgba(255, 255, 255, 0.15);
+    --glyph-text: #FFFFFF;
+}
+
+.glyph-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--glyph-size);
+    height: var(--glyph-size);
+    border-radius: 50%;
+    background: var(--glyph-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glyph-border);
+    color: var(--glyph-text);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.glyph-icon-circle i,
+.glyph-icon-circle svg,
+.glyph-icon-circle .lucide {
+    width: var(--glyph-icon-size);
+    height: var(--glyph-icon-size);
+    stroke-width: 2.5;
+}
+
+/* Status Active with Glow */
+.nav-item.active .glyph-icon-circle,
+.glyph-icon-circle.active {
+    background: var(--glyph-bg-active) !important;
+    border-color: var(--glyph-accent) !important;
+    box-shadow: 0 0 10px rgba(0, 214, 139, 0.2), inset 0 0 5px rgba(0, 214, 139, 0.1) !important;
+    color: var(--glyph-accent) !important;
+}
+
+/* Specific adjustments for nav labels when active */
+.nav-item.active .nav-label {
+    color: var(--glyph-accent);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 214, 139, 0.2);
+}
+
+/* Sidebar nav items update */
+/* Bottom nav specific nav-item styling */
+.bottom-nav .nav-item {
+    gap: 2px;
+    padding: 4px 0;
+    opacity: 0.6;
+    /* Higher base visibility */
+    filter: none;
+    /* Remove grayscale to see icons better */
+}
+
+.bottom-nav .nav-item .glyph-icon-circle {
+    width: 32px;
+    /* Smaller in dock */
+    height: 32px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.bottom-nav .nav-item.active {
+    opacity: 1;
+}
+
+.bottom-nav .nav-item.active .glyph-icon-circle {
+    background: var(--glyph-bg-active) !important;
+    border: 1px solid var(--glyph-accent) !important;
+    box-shadow: 0 0 12px rgba(0, 214, 139, 0.2) !important;
+}
+
+.nav-item .nav-icon {
+    margin: 0;
+    font-size: 0;
+    /* Hide emoji */
+}
+
+/* Re-styling budget/goal rings for consistency */
+.budget-ring-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.budget-ring-emoji {
+    font-size: 0;
+    /* Hide emoji, we will use glyphs */
+}
+
+.budget-ring-glyph {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-1);
+    /* Use theme text color for contrast */
+}
+
+.budget-ring-glyph svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Ensure global FABs stand out and are centered */
+.fab-container .glyph-icon-circle {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+    /* Centered subtle shadow */
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark .fab-container .glyph-icon-circle {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--accent);
+}
